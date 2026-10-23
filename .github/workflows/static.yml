@@ -1,4 +1,4 @@
-name: Build and Deploy Hugo to Cloudflare Workers
+name: Build and Deploy Hugo to Cloudflare Pages
 
 on:
   push:
@@ -29,7 +29,7 @@ jobs:
       - name: Build site
         run: hugo --minify
 
-      - name: Deploy to Cloudflare Workers
+      - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

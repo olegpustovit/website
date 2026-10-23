@@ -12,7 +12,7 @@ This is Oleg Pustovit's personal site built with Hugo: projects, experiments and
 - **Styles and motion**: plain CSS and canvas JS from the design (`assets/sheet/`); no CSS framework
 - **JavaScript Runtime**: Bun
 - **Package Manager**: Bun (with Nix support)
-- **Deployment**: GitHub Pages (automated via GitHub Actions)
+- **Deployment**: Cloudflare Pages via GitHub Actions from `dev`
 
 ## Development Commands
 
@@ -73,11 +73,11 @@ The site is the "index sheet" design (design canvas: claude.ai artifact 2UvkPxmN
 ### Deployment
 - **Branch Strategy**: Push to `dev` branch triggers deployment
 - **GitHub Actions**: `.github/workflows/static.yml` handles build and deploy
-- **Cloudflare Workers**: Deploys static assets to Cloudflare Workers using Wrangler
+- **Cloudflare Pages**: Publishes `public/` with Wrangler `pages deploy` and deployment branch `main`
 - **Required Secrets**:
   - `CLOUDFLARE_API_TOKEN`: Cloudflare API token for deployment
   - `CLOUDFLARE_ACCOUNT_ID`: Cloudflare account ID
-  - `CLOUDFLARE_PROJECT_NAME`: Cloudflare Worker name
+  - `CLOUDFLARE_PROJECT_NAME`: Cloudflare Pages project name
 - **Custom Domain**: Configured in Cloudflare dashboard
 
 ## Important Notes
