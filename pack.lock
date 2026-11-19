@@ -1,5 +1,85 @@
-lockfile_version = 2
+lockfile_version = 3
 
 [meta]
-name = "website"
-version = "0.0.1"
+name = 'website'
+version = '0.0.1'
+
+[[packages]]
+module = 'github.com/cloudflare/skills'
+direct = true
+kind = 'plugin'
+url = 'https://github.com/cloudflare/skills/tree/HEAD'
+owner = 'cloudflare'
+repo = 'skills'
+commit = '5108325ecceabc899c761e07aa617b09c02445ee'
+cache_key = '3e59c24adafca43229e585d7f9f71197c5e13dba4567b418b7ffb1298011aa0f'
+content_hash = 'sha256-tree-v1:d7092ef20c7ef281d65707d66d87f0a74d637602058eb1f5af2443adc2a59a4d'
+
+[[packages]]
+module = 'github.com/emilkowalski/skills/skills/animation-performance'
+direct = true
+kind = 'skill'
+url = 'https://github.com/emilkowalski/skills/tree/HEAD/skills/animation-performance'
+owner = 'emilkowalski'
+repo = 'skills'
+path = 'skills/animation-performance'
+commit = '64eb3deb9a5fbfa041faf783e0bc3fd635872e9c'
+cache_key = '944232d0ce6efda13b39f474c61962e4780372b1cafe90e5ba3ce5b357a04300'
+content_hash = 'sha256-tree-v1:e123228b07885d3e2a406885fa18ce7bc3172b956699a71b557c7bcb4e9cdb1e'
+
+[[packages]]
+module = 'github.com/emilkowalski/skills/skills/emil-design-eng'
+direct = true
+kind = 'skill'
+url = 'https://github.com/emilkowalski/skills/tree/HEAD/skills/emil-design-eng'
+owner = 'emilkowalski'
+repo = 'skills'
+path = 'skills/emil-design-eng'
+commit = '64eb3deb9a5fbfa041faf783e0bc3fd635872e9c'
+cache_key = 'c68ebca6a9227b8cdfb27b43d7656497d3d79dd517163544b70adeaf78f46608'
+content_hash = 'sha256-tree-v1:5074bc4d80bcd53a2b83ad69018038325783d6d3b1dbeb3fece00e404acc9785'
+
+[[packages]]
+module = 'github.com/emilkowalski/skills/skills/improve-animations'
+direct = true
+kind = 'skill'
+url = 'https://github.com/emilkowalski/skills/tree/HEAD/skills/improve-animations'
+owner = 'emilkowalski'
+repo = 'skills'
+path = 'skills/improve-animations'
+commit = '64eb3deb9a5fbfa041faf783e0bc3fd635872e9c'
+cache_key = 'e1508a35edcdbc3dc67d46cf6f11d4417b023868f14cdba29adb1bb499c4a67f'
+content_hash = 'sha256-tree-v1:09fe46d424f76bf847c7f9f06fed72c96eda96e3fc990884e1e676d863252486'
+
+[[packages]]
+module = 'github.com/pbakaus/impeccable/.claude/skills/impeccable'
+direct = true
+kind = 'skill'
+url = 'https://github.com/pbakaus/impeccable/tree/HEAD/.claude/skills/impeccable'
+owner = 'pbakaus'
+repo = 'impeccable'
+path = '.claude/skills/impeccable'
+commit = 'b49177d32788f2dc585c42831d845dacf1ebed2c'
+cache_key = 'c6dcdf6a67ca6b6c6c8adcdd1ebc324f0cb58c4ff278a17c0670e5a3f82ae612'
+content_hash = 'sha256-tree-v1:70ab7dfaa921771cf206b34b3271c26ff5ecc396f208bd394adeb2989f80a541'
+
+[[packages]]
+module = 'github.com/vercel-labs/agent-skills/skills/web-design-guidelines'
+direct = true
+kind = 'skill'
+url = 'https://github.com/vercel-labs/agent-skills/tree/HEAD/skills/web-design-guidelines'
+owner = 'vercel-labs'
+repo = 'agent-skills'
+path = 'skills/web-design-guidelines'
+commit = '1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62'
+cache_key = '3c93a0357ffa084b48f6412d874a88b6a77a95919a2c1bc9c8f97fdd0d60acbd'
+content_hash = 'sha256-tree-v1:2f8aaf0b7535d9a789143ead01a567802514f3fcf7250f9e480995b97186e1f7'
+
+[[mcp_servers]]
+name = 'cloudflare'
+source = 'plugin'
+launcher = 'remote'
+status = 'unpinnable'
+definition = 'sha256:573c91de0c91d855455d4e0cf71088ddddd72bcdb90c18b2e521f646220b88db'
+host = 'mcp.cloudflare.com'
+reason = 'remote server: the host decides what runs'

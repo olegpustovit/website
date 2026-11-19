@@ -4,4 +4,10 @@ name = "website"
 version = "0.0.1"
 
 [dependencies]
+"github.com/cloudflare/skills" = {}
+"github.com/vercel-labs/agent-skills/skills/web-design-guidelines" = {}
+"github.com/pbakaus/impeccable/.claude/skills/impeccable" = {}
+"github.com/emilkowalski/skills/skills/emil-design-eng" = {}
+"github.com/emilkowalski/skills/skills/improve-animations" = {}
+"github.com/emilkowalski/skills/skills/animation-performance" = {}
 # "github.com/owner/repo/path" = {}
