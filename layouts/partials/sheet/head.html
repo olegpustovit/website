@@ -33,4 +33,7 @@
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{- if hugo.IsProduction }}{{ with site.Config.Services.GoogleAnalytics.ID }}
 {{ template "_internal/google_analytics.html" $ }}
-{{- end }}{{ end }}
+{{- end }}
+<script>window.xt=window.xt||function(){(xt.q=xt.q||[]).push(arguments)};xt('init',{endpoint:'/x'})</script>
+<script async src="/x/x.js"></script>
+{{- end }}
