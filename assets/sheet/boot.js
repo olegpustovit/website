@@ -30,6 +30,30 @@ H.copyCode = function (e) {
   try { navigator.clipboard.writeText(out.join('\n')).then(done, function () {}); } catch (err) {}
 };
 
+/* Analytics consent (production): the card shows until a choice is stored. head.html applies
+   the stored choice on every page. Decline clears Google Analytics cookies; after an earlier
+   Accept it also sends one ID-less xtrackr event so the server clears its cookie now. */
+var CK = 'sheet:consent', CC = document.querySelector('[data-cc]'), ccFrom = null;
+function ls(k, v) { try { if (v == null) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+if (CC) {
+  if (!ls(CK)) CC.hidden = false;
+  [].forEach.call(document.querySelectorAll('[data-cc-open]'), function (b) { b.hidden = false; });
+}
+H.consent = function (e) {
+  var y = e.currentTarget.value === 'y', was = ls(CK);
+  ls(CK, y ? 'y' : 'n');
+  if (window.gtag) gtag('consent', 'update', { analytics_storage: y ? 'granted' : 'denied' });
+  if (window.xt) { xt('consent', y); if (!y && was === 'y') xt('event', 'consent-withdrawn'); }
+  if (!y) document.cookie.split('; ').forEach(function (c) {
+    c = c.split('=')[0];
+    if (/^_ga/.test(c)) ['', ';domain=' + location.hostname].forEach(function (d) { document.cookie = c + '=;max-age=0;path=/' + d; });
+  });
+  CC.hidden = true;
+  if (ccFrom) ccFrom.focus();
+  ccFrom = null;
+};
+H.cookies = function (e) { if (!CC) return; ccFrom = e.currentTarget; CC.hidden = false; CC.querySelector('button').focus(); };
+
 /* Enter submits the newsletter form. */
 document.addEventListener('keydown', function (e) {
   if (e.key !== 'Enter' || !e.target.closest) return;

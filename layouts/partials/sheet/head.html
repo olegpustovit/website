@@ -31,9 +31,11 @@
 {{- if eq .Layout "kit" }}{{ $css = $css | append (resources.Get "sheet/kit.css") }}{{ end }}
 {{- $css = $css | resources.Concat (cond (eq .Layout "kit") "css/sheet-kit.css" "css/sheet.css") | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-{{- if hugo.IsProduction }}{{ with site.Config.Services.GoogleAnalytics.ID }}
+{{- if hugo.IsProduction }}
+{{- /* Consent first: Google Consent Mode v2 starts denied and xtrackr counts without an ID until the visitor accepts in the consent card (partials/sheet/consent.html, boot.js), which keeps the choice in localStorage. */}}
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.xt=window.xt||function(){(xt.q=xt.q||[]).push(arguments)};(function(c){try{c=localStorage.getItem("sheet:consent")=="y"}catch(e){}gtag("consent","default",{analytics_storage:c?"granted":"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});xt("consent",!!c);xt("init",{endpoint:"/x",requireConsent:true})})()</script>
+{{- with site.Config.Services.GoogleAnalytics.ID }}
 {{ template "_internal/google_analytics.html" $ }}
 {{- end }}
-<script>window.xt=window.xt||function(){(xt.q=xt.q||[]).push(arguments)};xt('init',{endpoint:'/x'})</script>
 <script async src="/x/x.js"></script>
 {{- end }}

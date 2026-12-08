@@ -76,7 +76,8 @@ The site is the "index sheet" design (design canvas: claude.ai artifact 2UvkPxmN
 ### Main Config (hugo.toml)
 - Site title, author and description in `params`; taxonomies are disabled
 - Contact links and the newsletter live in `layouts/partials/sheet/contact.html`; project counts (06, 03) are in the nav partials and home plates
-- Google Analytics configured via `services.googleAnalytics`
+- Google Analytics configured via `services.googleAnalytics`; xtrackr (first-party analytics) loads from `/x` through `functions/x/[[path]].js`
+- Analytics consent: `partials/sheet/head.html` starts Google Consent Mode v2 denied and xtrackr with `requireConsent`; the card in `partials/sheet/consent.html` and `H.consent`/`H.cookies` in `boot.js` store the choice in localStorage (`sheet:consent`). Keep `content/privacy-policy.md` in step with what is collected
 - Social and search metadata: `partials/sheet/meta.html` (Open Graph, Twitter/X card, JSON-LD WebSite/Person on home, BlogPosting on posts). Every page gets its own 1200×630 card from `partials/sheet/og-image.html`, drawn at build time on `assets/og/base.png` and published as `/og/<page>.jpg`; give pages a `description` in front matter
 - Icons: `static/favicon.{svg,ico}`, `apple-touch-icon.png`, `icon-{192,512}.png`, `site.webmanifest`; the mark is "OP" in Hanken Grotesk 900 with an orange square
 

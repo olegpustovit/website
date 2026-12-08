@@ -1,0 +1,7 @@
+{{- /* Analytics consent card. Production only, hidden until boot.js finds no stored choice, so without JavaScript nothing shows and nothing is tracked. */ -}}
+{{- if hugo.IsProduction }}
+<section class="cc" data-cc aria-label="Cookie consent" hidden>
+<p><i class="mk pr" aria-hidden="true"></i><span class="b">Cookies.</span> Allow analytics cookies from Google Analytics and this site to count your visit? <a href="/privacy-policy/">Privacy note</a></p>
+<div><button type="button" data-on="consent" value="y">Accept</button><button type="button" data-on="consent" value="n">Decline</button></div>
+</section>
+{{- end }}

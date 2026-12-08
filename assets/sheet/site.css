@@ -52,3 +52,15 @@ html.tr-in canvas[data-wipe]{background:#1c1c1c;animation:trsafe 0s 2.5s forward
 .refs .srow .go{flex:0 0 auto;margin-left:8px}
 .refs .srow:hover .nm{color:#f26522}
 @media (max-width:640px){.refs .srow{flex-wrap:wrap;row-gap:4px}.refs .srow .nm{flex:1 1 0;min-width:0}.refs .srow .hd{flex:0 0 100%;padding-left:50px;box-sizing:border-box;order:5}}
+
+/* Consent card: a paper plate in the bottom-right corner, under the page wipe. Rises once when shown. */
+.cc{position:fixed;z-index:40;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:min(340px,calc(100% - 32px));box-sizing:border-box;padding:12px 14px 14px;background:#f4f3ee;color:#1c1c1c;border:1px solid #1c1c1c;border-top-width:6px;font:12px/1.45 'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;transition:opacity .2s ease-out,transform .24s cubic-bezier(.23,1,.32,1)}
+@starting-style{.cc{opacity:0;transform:translateY(12px)}}
+.cc[hidden]{display:none}
+:root:has(.cc:not([hidden])){scroll-padding-bottom:170px}
+.cc p{margin:0 0 12px;text-wrap:pretty}
+.cc a:hover{color:#f26522}
+.cc div{display:flex;gap:8px}
+.cc button{flex:1 1 0;min-height:44px;font:inherit;font-weight:700;color:inherit;background:none;border:1px solid #1c1c1c;border-radius:0;cursor:pointer;touch-action:manipulation;transition:background-color .15s,color .15s,transform .12s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover){.cc button:hover{background:#1c1c1c;color:#f4f3ee}}
+.cc button:active{transform:scale(.97)}
