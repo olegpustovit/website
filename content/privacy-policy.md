@@ -1,55 +1,43 @@
 ---
 title: Privacy Policy
-description: "What olegpustovit.com collects: anonymized Google Analytics usage data, nothing else, and how to opt out."
+description: "What olegpustovit.com collects: Google Analytics and first-party xtrackr counts, cookies only after you accept, no fingerprinting, and how to change your choice."
 ---
 
 # **Privacy Policy**
 
-**Effective Date: 2025-04-25**  
+**Effective Date: 2026-12-08**
 
-Your privacy is important to me. This blog is a personal, non-commercial website focused on publishing technical content. I aim to maintain a privacy-respecting experience for all visitors, while also gaining insights to improve the content and performance of the site.
+This is a personal, non-commercial website. It counts visits to see which pages get read. Cookies for that are set only if you accept them in the cookie card, and you can change your choice at any time with **Cookie settings** in the footer.
 
-This policy outlines what data is (and is not) collected when you visit this site.
+## **1. Your choice**
 
-## **1. Information I Collect**
+The cookie card asks once. Your answer is kept in your browser's local storage (key `sheet:consent`), not in a cookie, and is never sent anywhere. Clearing your site data brings the card back. With JavaScript turned off, no analytics run at all.
 
-This site uses Google Analytics to collect anonymized usage data. This may include:
+## **2. Before you choose, or if you decline**
 
-- Pages visited
-- Duration of visits
-- Browser and device type
-- Referral sources
-- General geographic location (e.g., country or region)
+- **Google Analytics** runs in Consent Mode with analytics and ad storage denied. It sets no cookies. Your browser still sends Google cookieless pings: the page, the time, the browser and device type, and, as with any request, your IP address. Google uses them for aggregate, modelled counts.
+- **xtrackr**, this site's own analytics, counts the page view without any browser ID and sets no cookie. It sends the page path (without the query string), the referring site's host name, any `utm_` campaign tags in the link, your screen width and the browser's user-agent header. To group page views from one visit, it keeps a random session ID in your tab's session storage (`xt_s`), which is renewed after 30 minutes idle and deleted when the tab closes.
 
-Google Analytics uses cookies to collect this information. These cookies help me understand how visitors interact with the site so I can improve content and usability. You can learn more about how Google collects and processes data [here](https://policies.google.com/technologies/partner-sites).
+If you accepted earlier and then decline, the Google Analytics cookies are deleted and xtrackr's server clears its cookie.
 
-## **2. Information I Do Not Collect**
+## **3. If you accept**
 
-This site does **not**:
+- **Google Analytics** sets its cookies (`_ga`, `_ga_<id>`, up to 2 years) to recognise returning visits. It collects pages visited, visit length, browser and device type, referral sources and approximate location (country or region). Ad storage, ad personalisation and ad user data stay denied. See [how Google uses this data](https://policies.google.com/technologies/partner-sites).
+- **xtrackr** sets one first-party cookie, `xt_id` (HttpOnly, Secure, SameSite=Lax), holding a random browser ID so that repeat visits count as one visitor. It lasts up to 400 days. It collects the same fields as above, now linked to that ID.
 
-- Use any other analytics tools aside from Google Analytics
-- Contain user accounts, comment systems, or forms
-- Collect personal information like names, emails, or other identifiers directly
+xtrackr does no fingerprinting and never guesses who you are from your IP address or browser. Its requests go to `/x` on this domain, and that proxy does not pass on your IP address. The data sits on a server run by the site's owner and is deleted after 395 days. It is not shared or sold.
 
-I do not knowingly collect any personally identifiable information (PII) about you beyond what is provided via Google Analytics.
+## **4. What is not collected**
 
-## **3. Hosting and Passive Data**
+There are no user accounts, comments, ads or social widgets. If you subscribe to the newsletter, your email address goes straight to Substack under [Substack's privacy policy](https://substack.com/privacy). Fonts and scripts are served from this domain.
 
-This site is hosted via GitHub Pages. As part of normal web server operations, GitHub Pages may log standard technical information such as your IP address, browser type, and access times. These server logs are managed by GitHub and are subject to GitHub’s Privacy Statement. I do not have direct access to or use this information.
+## **5. Hosting**
 
-## **4. Third-Party Content**
-
-Aside from Google Analytics, this site does not embed or load third-party resources that track user activity (e.g., ad networks, social media widgets). If this changes in the future, this policy will be updated accordingly.
-
-## **5. Your Rights**
-
-You can opt out of Google Analytics tracking using browser add-ons like the [Google Analytics Opt-out Browser Add-on](https://tools.google.com/dlpage/gaoptout/). Because no other personal data is collected or stored by this site, there is no additional information to modify, access, or delete.
-
-If you have concerns or questions about your privacy while using this site, feel free to reach out using the contact information below.
+The site is hosted on Cloudflare Pages. To deliver pages, Cloudflare handles your IP address and request details under [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/). I don't use those logs for analytics.
 
 ## **6. Contact**
 
-If you have any questions about this privacy policy, you may contact me at:
+If you have any questions about this policy, or want data tied to your xtrackr browser ID deleted, write to:
 
 [oleg@olegpustovit.com](mailto:oleg@olegpustovit.com)
 
@@ -57,5 +45,4 @@ Zagreb, Croatia
 
 ## **7. Policy Updates**
 
-This privacy policy may be updated from time to time. Any changes will be reflected on this page with a revised effective date.
-
+Changes to this policy will appear on this page with a new effective date.
